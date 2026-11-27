@@ -16,9 +16,9 @@ Small models. Big reasoning.
 
 ## What we do
 
-Parallax Labs is the AI research division of **Parallax Studios**. We build small language models that reason like ones hundreds of times their size.
+Parallax Labs is the AI research division of **Parallax Studios**. We build small language models that perform like ones significantly bigger.
 
-Our work is guided by one rule: **every model we ship must run on hardware people actually own.** That means a hard ceiling of 15 billion parameters for local models, quantizations that fit on consumer GPUs, and a design philosophy that prioritizes accessibility over benchmark scores.
+Our work is guided by one rule: **every model we ship must run on hardware people actually own.**
 
 We don't chase benchmark numbers, we chase capability.
 
