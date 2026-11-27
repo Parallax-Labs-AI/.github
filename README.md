@@ -26,25 +26,35 @@ We don't chase benchmark numbers, we chase capability.
 
 ## Our models
 
-### Parallax 2 Preview
-The first public look at the Parallax-2 line. A 4 billion parameter model based on the proven Qwen 3.5 architecture, but trained specifically for reasoning skills comparable to models like Anthropic's Opus 4.7, and coding skillsets trained using GLM 5.2 datasets from Hugging Face.
+### Parallax 2 Mini
+Parallax 2 Mini is a small, yet powerful and fast model, able to run on many types of devices. It is optimal for daily use and questions, with speed and cost in mind.
 
 | | |
 | :--- | :--- |
 | **Parameters** | 4B |
 | **Base** | Qwen 3.5-4B |
-| **Context** | 2K trained, 262K supported |
-| **Quantizations** | FP16, Q4_K_M, Q2_K_L |
-| **Minimum RAM** | 4 GB (Q4_K_M) |
-| **Repo** | [`parallaxlabs/parallax-2-preview`](https://huggingface.co/parallaxlabs/parallax-2-preview) |
+| **Context** | 262K supported |
+| **Quantizations** | Q8_0, Q6_K, Q4_K_M, Q3_K_M |
+| **Minimum RAM** | ~2.6 GB (Q3_K_M) |
+| **Repo** | [`parallaxlabs/parallax-2-preview`](https://huggingface.co/parallaxlabs/parallax-2-mini) |
 
-**[Try it in your browser →](https://labs.parallaxstudios.xyz/chat)** · **[Download on HuggingFace →](https://huggingface.co/parallaxlabs/parallax-2-preview)**
+### Parallax 2
+Parallax 2 is the most powerful model in the Parallax 2 family, it prioritizes capability, and is able to run on devices with over ~4-5GB memory. It is optimal for more complex tasks where speed isn't as big of a matter.
+
+| | |
+| :--- | :--- |
+| **Parameters** | 9B |
+| **Base** | Qwen 3.5-9B |
+| **Context** | 262K supported |
+| **Quantizations** | FP16, Q8_0, Q6_K, Q5_K_M Q4_K_M, Q2_K |
+| **Minimum RAM** | ~4 GB (Q2_K) |
+| **Repo** | [`parallaxlabs/parallax-2-preview`](https://huggingface.co/parallaxlabs/parallax-2-mini) |
 
 ### Coming soon
 
-- **Parallax 2 Mini** - A 2 billion parameter model, designed to run in a browser tab via WebLLM. Allowing users to run a surprisingly skilled AI, all in the web.
-- **Parallax 2** - Our 14 billion parameter flagship model, designed for powerful coding skills, combined with immense powerful reasoning skills, and more to create the best local AI experience yet.
-- **Parallax 2 Cloud** - a model that runs in the cloud (or on a local AI cluster for you tech nerds) with power exceeding even our best flagship local models.
+- **Parallax 2.1 Plus** - A model above our standard tier, but below the next gen Pro.
+- **Parallax 2.1 Pro** - Our 27 billion parameter super-flagship model, designed for the hardest of tasks, and groundbreaking local intelligence.
+- **Parallax 2.1 ????** - A secret model we can't reveal to you yet, it's going to be a good one!
 
 ---
 
@@ -56,37 +66,7 @@ We design our models to run effortlessly on local hardware with no issues. Absol
 **Small by design.**
 Our models are designed by choice to be small, to ensure that no matter your level of hardware, whether it be low-end, consumer, or enthusiast, you can run our models.
 
-**Next Level Reasoning**
-Our preview model, Parallax 2 Preview, a 4 billion parameter model, can out-reason significantly bigger models with its Opus 4.7-level reasoning skills.
-
----
-
-## The 15B rule
-
-Every model we ship for local use is capped at 15 billion parameters, by choice, not by limitation.
-
-| Model size | Q4 file size | Runs on |
-| :--- | :--- | :--- |
-| 2B | ~1.4 GB | Phones, Chromebooks, browsers |
-| 4B | ~2.8 GB | Laptops, 6GB GPUs |
-| 14B | ~9 GB | 12GB GPUs, M-series Macs |
-| 15B | ~10 GB | The ceiling |
-
-We did this because once you start passing 15 billion parameters, the models start requiring much better hardware to run.
-
----
-
 ## Get started
 
-### Run locally with Ollama
-
-```bash
-# Download the GGUF
-curl -L https://huggingface.co/parallaxlabs/parallax-2-preview/resolve/main/parallax-labs.parallax-2-preview.Q4_K_M.gguf -o parallax.gguf
-
-# Import into Ollama
-echo "FROM $(pwd)/parallax.gguf" > Modelfile
-ollama create parallax-2-preview -f Modelfile
-
-# Chat
-ollama run parallax-2-preview
+### Parallax App
+[ Download Parallax App](https://github.com/Parallax-Labs-AI/app/releases/latest) for the best experience with our models, and access to our specialized tools like Parallax Squadron (beta) and soon Parallax Pilot, you'll need the Parallax App. Parallax App is designed to automatically handle the annoying parts of setting up local AI inference, like the right runtime, the right models, and more. It finds the right amount of tokens, the right runtime, the right model, and more just for you. Parallax App will also get access to future Parallax models sooner than other platforms.
